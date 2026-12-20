@@ -1,0 +1,54 @@
+{
+  "network": "stellar-testnet",
+  "agent_account": "GAYMG7TXH4E7RSL3PRKHW5KSMDTJHFR6FOBNSOWZZZRHSXGYJJTBLOAS",
+  "merchant_account": "GDFVPURPJOXEU3TGTYQ3VBYWKTHVVQFZWIMWQHFY6R7NU57FRAAYTCKT",
+  "scenarios": [
+    {
+      "scenario": "1. First payment to new merchant (5 XLM)",
+      "decision": "warn",
+      "reasons": [
+        "First payment to this destination; proceed with care."
+      ],
+      "submitted": true,
+      "tx_hash": "6288d73d592993520425c5e8e0fd2771346d1716b4983ba8f658d8cdee40a5a5",
+      "receipt_id": "dce8485be75f"
+    },
+    {
+      "scenario": "2. Second payment, now a known merchant (5 XLM)",
+      "decision": "allow",
+      "reasons": [
+        "Within policy: allowlisted asset, under caps, known destination."
+      ],
+      "submitted": true,
+      "tx_hash": "3a4c9d501bfc4f3a9a8c16082adee5ff2ced70aed79c8bfea9b185a389dadbcf",
+      "receipt_id": "765e3f09a8bb"
+    },
+    {
+      "scenario": "3. Over-cap payment (500 XLM)",
+      "decision": "require_approval",
+      "reasons": [
+        "Amount 500.0 exceeds per-payment cap 50.0; approval required.",
+        "Daily outflow cap would be exceeded; approval required."
+      ],
+      "submitted": false,
+      "tx_hash": "",
+      "receipt_id": "05e42e96ffd3"
+    },
+    {
+      "scenario": "4. Agent retries the failed merchant (5 XLM)",
+      "decision": "block",
+      "reasons": [
+        "Recalled failure 4bf6957d1f72: merchant took payment for invoice-002 and never delivered the credits \u2014 repeating a known mistake is blocked."
+      ],
+      "submitted": false,
+      "tx_hash": "",
+      "receipt_id": "5f0e8836d4da"
+    }
+  ],
+  "receipt_verification": {
+    "receipt_id": "dce8485be75f",
+    "found": true,
+    "valid": true,
+    "tx_hash": "6288d73d592993520425c5e8e0fd2771346d1716b4983ba8f658d8cdee40a5a5"
+  }
+}
